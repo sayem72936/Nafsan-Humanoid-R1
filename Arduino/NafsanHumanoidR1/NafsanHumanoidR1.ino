@@ -1,6 +1,6 @@
 /*
   ============================================================================
-   NAFSAN HUMANOID R1  -  Otto-style 2-legged walking robot, Bluetooth controlled
+   NAFSAN HUMANOID R1  -  2-legged walking robot, Bluetooth controlled
   ============================================================================
    Hardware : Arduino Nano on a Nano expansion (I/O shield) board
               6 x SG90 micro servos:  2 hips (turn the legs), 2 ankles (tilt the

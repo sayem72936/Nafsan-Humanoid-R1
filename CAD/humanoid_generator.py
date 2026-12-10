@@ -2,7 +2,7 @@
 """
 NAFSAN HUMANOID R1 - parametric 3D model generator
 ==================================================
-Otto-style 2-legged walking humanoid: Arduino Nano on a Nano expansion (I/O shield) board,
+2-legged walking humanoid: Arduino Nano on a Nano expansion (I/O shield) board,
 6 x SG90 micro servos (left/right hip, left/right ankle, left/right arm), HC-05 Bluetooth,
 HC-SR04 ultrasonic "eyes", 2 x 18650 cells + 5 V / 3 A buck converter for the servos.
 

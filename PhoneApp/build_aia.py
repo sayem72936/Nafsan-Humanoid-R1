@@ -77,7 +77,7 @@ ACTIONS = [("btnWave", "WAVE", "W", "Waving hello"), ("btnHands", "HANDS UP", "U
 def build_scm():
     comps = [
         label("lblTitle", "NAFSAN HUMANOID R1", 28, ORANGE, True),
-        label("lblSub", "Otto-style walking robot", 13, "&HFF90A4AE"),
+        label("lblSub", "two-legged walking robot", 13, "&HFF90A4AE"),
         gap("gap1", 6),
         hrow("rowConn", [
             comp("ListPicker", "lpConnect", 9, Text="CONNECT", BackgroundColor=CYAN, TextColor=WHITE,
