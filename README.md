@@ -67,7 +67,7 @@ All views to scale with the main dimensions, and every part numbered (`Images/hu
 | 1 | Arduino Nano (ATmega328P) | A clone is fine |
 | 1 | Nano expansion board / Nano I/O shield with 3-pin S-V-G servo headers | Tested sizes: 53 × 36, 60 × 56 and 69 × 54 mm |
 | 6 | SG90 micro servo (9 g), each with its single-arm horn and screws | MG90S (metal gears) is a drop-in upgrade, good for the 2 hips |
-| 1 | HC-05 or HC-06 Bluetooth module | |
+| 1 | Bluetooth module: **HC-05 / HC-06** (Android only) **or HM-10** (iPhone and Android) | |
 | 1 | HC-SR04 ultrasonic sensor | The eyes |
 | 1 | 2 × 18650 battery holder (about 77 × 41 × 21 mm) + 2 × 18650 cells | 7.4 V |
 | 1 | 5 V buck converter, **3 A or more**: an MP1584EN 3 A mini, a 5 V 3 A RC UBEC, or an XL4015 | Powers the servos. The Nano board's own regulator is too weak for 6 servos. |
@@ -163,6 +163,9 @@ the headers they plug into. That makes every connection a plug on the expansion 
 | HC-05 **RXD** | **D1 S (TX) through a divider** | D1 S → 1 kΩ → RXD, and RXD → 2 kΩ → D1 G (5 V → 3.3 V) |
 | Buzzer + / – | D12 S / D12 G | Optional |
 | Battery + (after the switch) | 10 kΩ → **A6** → 10 kΩ → GND | Optional: battery voltage in the app |
+
+**HM-10 instead of the HC-05 (for iPhones):** connect it exactly the same way: the same four wires on the same pins, with the same divider on RXD, at the same 9600 baud. The Arduino code doesn't change. Choose an HM-10 (or a BT05 / JDY-08 clone) on a breakout board marked VCC 3.6–6 V, so it can run from 5 V.
+
 
 **Left and right mean the robot's own left and right.** When it faces you, its left side is on
 your right. Label each servo cable (HIP-L, ANK-R …) before you build. It saves a lot of guessing.
@@ -296,7 +299,7 @@ The feet are a left and a right: the wider half of the sole goes on the **outsid
 1. Open `Arduino/NafsanHumanoidR1/NafsanHumanoidR1.ino` in the Arduino IDE. The `Servo` library is built in.
 2. Board: **Arduino Nano**. Processor: **ATmega328P (Old Bootloader)** for most clones. If the
    upload fails, try **ATmega328P**.
-3. **Unplug the HC-05 (or its TXD wire) while uploading.** It shares D0/D1 with USB. Plug it back in after.
+3. **Unplug the HC-05 / HM-10 (or its TXD wire) while uploading.** It shares D0/D1 with USB. Plug it back in after.
 4. Upload. You can test without the phone: open the Serial Monitor at 9600 baud and type `F`, `S`, `W`.
 
 **Behaviour**
@@ -340,7 +343,7 @@ A spline tooth is about 17°, so some joints will be a few degrees off. Correct 
 If a joint moves the other way, flip its sign in `DIR[6]` and upload again. With SG90s mounted as
 described the defaults are right.
 
-## 9. Phone app (Android)
+## 9. Phone app (Android, or iPhone with an HM-10)
 
 1. Go to **https://ai2.appinventor.mit.edu** (free, sign in with a Google account).
 2. **Projects → Import project (.aia) from my computer** → `PhoneApp/NafsanHumanoid_Controller.aia`.
@@ -358,6 +361,21 @@ The screen has:
 - **Mode buttons:** MANUAL, AUTO AVOID, HOME.
 - **CALIBRATE and SERVO TEST** (section 8).
 - **Live readout:** the distance the eyes see and the battery voltage.
+
+### iPhone, or Android with an HM-10: the NAFSAN Robots app
+
+iPhones can't talk to an HC-05 / HC-06; Apple only lets apps use Bluetooth LE. Fit an **HM-10** module instead
+(see Wiring) and use the free **NAFSAN Robots** app (coming to the App Store and Google Play). It also works on
+Android.
+
+1. Switch the robot on. **Don't** pair the HM-10 in the phone's Bluetooth settings, because the app connects to
+   it directly.
+2. Open **NAFSAN Robots**. Pick **Walking Humanoid** as the robot and **Arduino** as the brain, then pick
+   **HM-10** as the Bluetooth module.
+3. Tap **CONNECT**, wait a few seconds and tap **HMSoft** (or **BT05**) in the list. The status turns green,
+   and the HM-10's LED stops blinking.
+
+The robot's controls are the same as in the Android app above.
 
 ## 10. Changing the design
 
@@ -412,6 +430,7 @@ from the simulation.
 | Walks in a curve | Trim the hips (section 8) so both legs point straight forward in calibrate pose. |
 | Falls over sideways, or the feet drag | Trim the ankles so both soles are flat. Use a lower speed. Add rubber strips to the soles. |
 | Hardly moves on carpet | Small biped robots shuffle. Walk them on a hard, smooth floor. |
+| The app can't find the HM-10 | Turn Bluetooth on, and on Android also allow "Nearby devices" (on older phones, Location). The module shows as **HMSoft**, **BT05** or **JDY-08**; don't pair it in Settings. Its LED blinks while waiting and stays on once connected. |
 
 ## Licence
 
