@@ -24,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import humanoid_generator as g          # noqa: E402
+import lego                             # noqa: E402
 import firmware_sim as fw               # noqa: E402
 import biped_sim as bs                  # noqa: E402
 
@@ -326,6 +327,20 @@ def motion_check():
     report("firmware joint limits = tested ranges", fw.LIM_LO[0] >= HIP_RANGE[0] and fw.LIM_HI[2] <= ANK_RANGE[1])
 
 
+def lego_check():
+    """2 x 4 brick on the sunk roof studs and in the under sockets, against everything that moves."""
+    others = list(g.hw_static())
+    for side in g.SIDES:
+        for h in np.linspace(HIP_RANGE[0], HIP_RANGE[1], 7):
+            for k in np.linspace(ANK_RANGE[0], ANK_RANGE[1], 4):
+                A = g.leg_assembly(side, h, k)
+                others.append((f"{side} leg hip {h:+.0f} ankle {k:+.0f}", g.union(list(A.values()))))
+        for a in np.linspace(ARM_RANGE[0], ARM_RANGE[1], 10):
+            others.append((f"{side} arm {a:+.0f}", g.union(list(g.arm_assembly(side, a).values()))))
+    lego.mount_checks(report, g.lid(), g.ROOF_MOUNT, g.TUB_H + g.LID_T, g.body(), g.UNDER_MOUNT, 0.0,
+                      sunk=True, others=others)
+
+
 def _dense(P, n=5):
     Q = np.roll(P, -1, axis=0)
     return np.concatenate([P + (Q - P) * k / n for k in range(n)])
@@ -461,6 +476,7 @@ if __name__ == "__main__":
     static_check()
     print("4. Motion (whole firmware range)")
     motion_check()
+    lego_check()
     print("5. Standing and walking")
     stand_check()
     sketch_sync()

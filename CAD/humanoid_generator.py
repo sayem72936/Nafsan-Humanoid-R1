@@ -32,6 +32,7 @@ from functools import lru_cache
 import numpy as np
 from manifold3d import CrossSection, FillRule, JoinType, Manifold, OpType
 
+import lego
 import text3d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -69,6 +70,11 @@ TUB_H, FLOOR_T, WALL, LID_T = 78.0, 3.5, 2.2, 3.0
 IX0, IX1, IY = BX0 + WALL, BX1 - WALL, BY - WALL  # inside faces of the walls
 M3, M3_TAP = 3.4, 2.6
 ENGRAVE = 0.8
+
+# ---- brick-compatible mounts (fit LEGO(R) bricks, see lego.py) ----
+# The lid prints top-down, so its studs are SUNK: they stand in a pocket, tops flush with the roof.
+ROOF_MOUNT = (22.0, 0.0, 0.0)                 # 2 x 4 studs in the roof, in front of the text (x, y, turn)
+UNDER_MOUNT = (0.0, 0.0, 90.0)               # 2 x 4 sockets under the floor, between the hip servos
 
 # ---- hips and legs (x forward, y left, z up in the leg frame; origin = hip axis at the horn's top face) ----
 HIP_X, HIP_Y = 0.0, 26.0
@@ -396,7 +402,7 @@ def body():
     cut.append(_face_engrave(smile_cs()))
     # lid screw holes
     cut += [cyl_z(x, y, TUB_H - 12, TUB_H + 1, M3_TAP / 2, 24) for x, y in POSTS]
-    return b - union(cut)
+    return lego.cut_sockets(b - union(cut), UNDER_MOUNT[0], UNDER_MOUNT[1], 0.0, UNDER_MOUNT[2])
 
 
 def _face_engrave(cs):
@@ -433,7 +439,7 @@ def lid():
     badge = roof_badge()
     if badge is not None:
         cut.append(extrude(badge, top - ENGRAVE, top + 1))
-    return m - union(cut)
+    return lego.add_sunk_studs(m - union(cut), ROOF_MOUNT[0], ROOF_MOUNT[1], top, ROOF_MOUNT[2])
 
 
 @lru_cache(maxsize=None)

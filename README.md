@@ -54,6 +54,13 @@ are the same part, both arms are the same part, and the feet come as a left and 
 - Weight: about 330 g with the batteries.
 - The centre of mass sits 71 mm above the floor. Standing, it is 19 mm inside the edge of the feet.
 
+### Studs that fit LEGO® bricks: 2 × 4 on top, 2 × 4 underneath
+
+- **On top: 8 studs** (2 × 4), standard 4.8 mm studs on the standard 8 mm brick grid, in the roof, in front of the NAFSAN text. The lid prints roof-down, so the studs stand in a pocket 1.8 mm deep with their tops level with the roof: the roof still prints flat, without supports. Push a 2 × 4 LEGO® brick or plate into the pocket, then build as big as you like on top of it.
+- **Underneath: 8 sockets** (2 × 4), under the floor, between the two hip servos (a brick there stays clear of the legs). They take the studs of a 2 × 4 brick or plate from below. (Studs pointing down can't print, because the floor lies on the print bed.)
+- Eight points hold far better than two, so the mount carries bigger builds: a rider, a sensor holder, a flag, a cargo box, a trailer hitch or your own add-on.
+- Too tight or too loose with your bricks? Change `STUD_D` (studs) or `SOCKET_D` (sockets) in `CAD/lego.py` and re-run the generator; the notes at the top of that file say which way to go. `check_fit.py` checks that both spots are flat and solid and that a 2 × 4 brick on them stays clear of everything that moves.
+
 ### 2D design sheet
 
 All views to scale with the main dimensions, and every part numbered (`Images/humanoid_2D_design_sheet.png`, or the `.svg` to zoom or print sharp):
@@ -439,4 +446,4 @@ licensed **CC BY-NC-SA 4.0: non-commercial use only**. You may build, change and
 school and club use if you credit NAFSAN ROBOTICS and share your changes the same way. Selling parts, kits,
 robots or files, or using the code or designs commercially, needs written permission. See [LICENSE](LICENSE).
 
-Arduino is a trademark of Arduino SA. NAFSAN ROBOTICS is not connected with or endorsed by Arduino.
+Arduino is a trademark of Arduino SA. NAFSAN ROBOTICS is not connected with or endorsed by Arduino. LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this project.
